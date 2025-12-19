@@ -20,10 +20,23 @@ from PIL import Image
 from torch.utils.data.dataset import Dataset
 from torch.utils.data import DataLoader
 from timm.models.vision_transformer import Block
-from timm.layers import trunc_normal_
 from functools import partial
-from albumentations import Normalize, Cutout, CoarseDropout, Resize, Compose, Crop, CenterCrop
+# trunc_normal_ import compatibility for different timm versions
+try:
+    from timm.layers import trunc_normal_
+except ImportError:
+    try:
+        from timm.models.layers import trunc_normal_
+    except ImportError:
+        # Fallback for very old timm versions
+        from torch.nn.init import trunc_normal_
+from albumentations import Normalize, CoarseDropout, Resize, Compose, Crop, CenterCrop
 from albumentations.pytorch import ToTensorV2
+# Cutout moved to augmentations.dropout in albumentations 2.0+
+try:
+    from albumentations import Cutout
+except ImportError:
+    from albumentations.augmentations.dropout import Cutout
 import torchvision.transforms as transforms
 from itertools import repeat
 import collections.abc
