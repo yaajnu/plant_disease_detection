@@ -10,7 +10,7 @@ from pathlib import Path
 from tqdm import tqdm
 
 # Configuration
-SOURCE_DIR = r'C:\Projects\PlantVillage-Dataset\raw\color'
+SOURCE_DIR = r'../PlantVillage-Dataset/raw/color'
 TARGET_DIR = r'plantdataset'  # Will be created in current directory
 
 # Supported image extensions
